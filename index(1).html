@@ -141,5 +141,72 @@ function addGame(){const title=document.getElementById('newTitle').value.trim(),
 const pc=document.getElementById('paint'),ctx=pc.getContext('2d');let drawing=false;ctx.lineWidth=7;ctx.lineCap='round';function paintPos(e){const r=pc.getBoundingClientRect();return{x:(e.clientX-r.left)*pc.width/r.width,y:(e.clientY-r.top)*pc.height/r.height}}pc.addEventListener('pointerdown',e=>{drawing=true;const p=paintPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);pc.setPointerCapture(e.pointerId)});pc.addEventListener('pointermove',e=>{if(!drawing)return;const p=paintPos(e);ctx.strokeStyle=document.getElementById('paintColor').value;ctx.lineTo(p.x,p.y);ctx.stroke()});pc.addEventListener('pointerup',()=>drawing=false);pc.addEventListener('pointercancel',()=>drawing=false);function clearPaint(){ctx.clearRect(0,0,pc.width,pc.height)}function savePaint(){const a=document.createElement('a');a.download='super-game-desenho.png';a.href=pc.toDataURL();a.click()}
 init3D();renderGames();
 </script>
+ 
+<!-- SISTEMA DE ATUALIZAÇÕES SUPER GAME 4.0 -->
+<div id="supergame-atualizacoes" style="
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:9999;
+  font-family:Arial,sans-serif;
+">
+  <button onclick="verificarAtualizacoes()" style="
+    padding:13px 18px;
+    border:0;
+    border-radius:12px;
+    background:#1769ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+  ">
+    🔄 Atualizações
+  </button>
+  <p id="resultado-atualizacao" style="
+    background:white;
+    color:#222;
+    padding:10px;
+    border-radius:10px;
+    display:none;
+    max-width:260px;
+  "></p>
+</div>
+
+<script>
+const VERSAO_ATUAL_SUPER_GAME = "4.0";
+
+async function verificarAtualizacoes() {
+  const resultado = document.getElementById(
+    "resultado-atualizacao"
+  );
+
+  resultado.style.display = "block";
+  resultado.textContent = "A verificar atualizações...";
+
+  try {
+    const resposta = await fetch(
+      "https://raw.githubusercontent.com/guimigueloliveirateixeira-tech/scaling-pancake/main/versao.json?t=" + Date.now()
+    );
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível encontrar versao.json");
+    }
+
+    const dados = await resposta.json();
+
+    if (dados.versao !== VERSAO_ATUAL_SUPER_GAME) {
+      resultado.textContent =
+        "🎉 Existe uma nova versão: " + dados.versao;
+    } else {
+      resultado.textContent =
+        "✅ O Super Game está atualizado! Versão " +
+        VERSAO_ATUAL_SUPER_GAME;
+    }
+  } catch (erro) {
+    resultado.textContent =
+      "Não foi possível verificar. Confirma a ligação e o GitHub.";
+  }
+}
+</script>
+
 </body>
 </html>
