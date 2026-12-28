@@ -17,7 +17,7 @@
 
 * {
   box-sizing: border-box;
-}
+body {
 
   margin: 0;
   background: radial-gradient(circle at top, #24365e, #10172b 65%);
@@ -141,12 +141,12 @@ footer {
 @media (min-width: 850px) {
   main {
     padding: 24px;
-  } </style>
+     } 
 
   #sceneWrap {
     height: 65vh;
   }
-}
+ }</style>
 
   <div class="tile"><div class="emoji">🐠</div><h3>Mundo Submarino</h3><p class="muted">Explora o fundo do mar.</p></div>
   <div class="tile"><div class="emoji">🎄</div><h3>Floresta de Natal</h3><p class="muted">Encontra presentes escondidos.</p></div>
@@ -166,7 +166,9 @@ footer {
 
 <section id="games" class="page hidden">
  <div class="panel"><h2>🕹️ Jogos do Super Game</h2><p class="muted">Aqui ficam os espaços dos jogos antigos e dos novos. Para recuperares um jogo antigo completo, tens de voltar a colocar o respetivo ficheiro ou código nesta página.</p>
- <div class="grid" id="gameList">
+ <div 
+  
+lass="grid" id="gameList">
   <div class="tile"><div class="emoji">🧭</div><h3>Caça ao Tesouro</h3><p class="muted">Encontra os cristais no mundo 3D.</p><button onclick="show('world')">Jogar</button></div>
   <div class="tile"><div class="emoji">🧠</div><h3>Jogo da Memória</h3><p class="muted">Encontra os pares.</p><button onclick="memoryGame()">Começar</button></div>
   <div class="tile"><div class="emoji">➕</div><h3>Desafio de Matemática</h3><p class="muted">Resolve uma conta.</p><button onclick="mathGame()">Começar</button></div>
