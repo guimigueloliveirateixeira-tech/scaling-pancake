@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pikmin 5 — Bosque Gigante</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#b9e8ff}
+#game{display:block;width:100%;height:100%;touch-action:none}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.pill{background:#ffffffdc;border:2px solid #fff;border-radius:18px;padding:9px 13px;color:#24512d;font-weight:bold;box-shadow:0 3px 12px #24512d33;font-size:14px}
+#message{position:fixed;top:62px;left:50%;transform:translateX(-50%);background:#fffde8e8;color:#315b2d;padding:9px 14px;border-radius:14px;font-weight:bold;text-align:center;max-width:90%;font-size:13px}
+#controls{position:fixed;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#stick{width:116px;height:116px;border-radius:50%;background:#ffffff70;border:3px solid #fff;position:relative;pointer-events:auto;touch-action:none;box-shadow:0 3px 12px #244c3150}
+#knob{width:48px;height:48px;border-radius:50%;background:#4f9d55;border:3px solid #fff;position:absolute;left:31px;top:31px;box-shadow:0 2px 6px #244c3150}
+#actions{display:flex;gap:10px;pointer-events:auto}
+.action{width:66px;height:66px;border:3px solid white;border-radius:50%;background:#f4c94f;color:#614515;font-weight:bold;font-size:12px;box-shadow:0 3px 12px #244c3150;touch-action:manipulation}
+#throw{background:#78c8ee;color:#12405a}
+#hint{position:fixed;bottom:144px;left:50%;transform:translateX(-50%);color:#24512d;background:#ffffffc9;border-radius:12px;padding:7px 10px;font-size:12px;text-align:center;white-space:nowrap}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div class="pill">🌱 BOSQUE GIGANTE</div><div class="pill">✨ Sementes: <span id="score">0</span>/8</div></div>
+<div id="message">Encontra 8 sementes brilhantes!</div>
+<div id="hint">Move-te com o círculo • Salta • Chama as criaturinhas</div>
+<div id="controls">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="actions"><button class="action" id="call">CHAMAR</button><button class="action" id="jump">SALTAR</button><button class="action" id="throw">LANÇAR</button></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{
+const canvas=document.getElementById('game');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bdcff);scene.fog=new THREE.Fog(0x9bdcff,24,65);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);camera.position.set(0,8,13);
+scene.add(new THREE.HemisphereLight(0xffffff,0x557744,2));
+const sun=new THREE.DirectionalLight(0xfff3d0,2.4);sun.position.set(-8,15,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const ground=new THREE.Mesh(new THREE.CircleGeometry(34,64),mat(0x5cae50));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+const path=new THREE.Mesh(new THREE.CircleGeometry(7,48),mat(0x9a7848));path.rotation.x=-Math.PI/2;path.scale.set(1,1.5,1);path.position.set(0,-.08,-1);scene.add(path);
+function addMesh(geo,material,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+function tree(x,z,size=1){
+ const trunk=addMesh(new THREE.CylinderGeometry(.18*size,.28*size,2.1*size,8),mat(0x80502c),x,1*size,z);
+ const crown=addMesh(new THREE.SphereGeometry(1.15*size,12,10),mat([0x31884a,0x4b9d43,0x267d50][Math.floor(Math.random()*3)]),x,2.5*size,z);
+ crown.scale.y=.8;
+ for(let i=0;i<3;i++){let b=addMesh(new THREE.SphereGeometry(.55*size,10,8),mat(0x66b94c),x+(Math.random()-.5)*1.3*size,2.35*size+Math.random()*.7*size,z+(Math.random()-.5)*1.3*size);b.scale.y=.8;}
+}
+for(let i=0;i<27;i++){let a=Math.random()*Math.PI*2,r=11+Math.random()*17;tree(Math.cos(a)*r,Math.sin(a)*r,.7+Math.random()*.8);}
+function flower(x,z,color){
+ const stem=addMesh(new THREE.CylinderGeometry(.045,.06,.85,7),mat(0x287a3b),x,.42,z);
+ const center=addMesh(new THREE.SphereGeometry(.18,12,10),mat(0xffd84a),x,.92,z);
+ for(let i=0;i<6;i++){let a=i*Math.PI/3;let p=addMesh(new THREE.SphereGeometry(.22,10,8),mat(color),x+Math.cos(a)*.25, .92,z+Math.sin(a)*.25);p.scale.set(1,.65,1);}
+}
+for(let i=0;i<24;i++){let x=(Math.random()-.5)*25,z=(Math.random()-.5)*25;if(Math.hypot(x,z)>5)flower(x,z,[0xff82b2,0xffd166,0xb18cff,0xffffff][i%4]);}
+// Big mushrooms
+for(let i=0;i<7;i++){let x=(Math.random()-.5)*23,z=(Math.random()-.5)*23;addMesh(new THREE.CylinderGeometry(.12,.18,.75,9),mat(0xf2dfc1),x,.37,z);addMesh(new THREE.SphereGeometry(.65,12,8),mat(i%2?0xe85d4a:0xf2a93b),x,.85,z).scale.y=.45;}
+// Player explorer
+const player=new THREE.Group();scene.add(player);
+const body= new THREE.Mesh(new THREE.CapsuleGeometry(.34,.62,4,8),mat(0x3979d4));body.position.y=.75;body.castShadow=true;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(0xffd0a1));head.position.y=1.42;head.castShadow=true;player.add(head);
+const helmet=new THREE.Mesh(new THREE.SphereGeometry(.4,16,10,0,Math.PI*2,0,Math.PI*.55),mat(0xf2f5f2));helmet.position.y=1.55;helmet.castShadow=true;player.add(helmet);
+const eyeMat=mat(0x172b32);for(let x of [-.13,.13]){let e=new THREE.Mesh(new THREE.SphereGeometry(.045,8,8),eyeMat);e.position.set(x,1.44,.32);player.add(e);}
+player.position.set(0,0,4);
+function creature(color,x,z){
+ const g=new THREE.Group();scene.add(g);g.position.set(x,0,z);
+ const b=new THREE.Mesh(new THREE.SphereGeometry(.23,12,10),mat(color));b.position.y=.27;b.scale.set(.85,1.1,.8);g.add(b);
+ const eye=mat(0x162a22);for(let ex of [-.08,.08]){let e=new THREE.Mesh(new THREE.SphereGeometry(.025,8,8),eye);e.position.set(ex,.31,.2);g.add(e);}
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.28,7),mat(0x287b3b));stem.position.y=.54;g.add(stem);
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.14,9,7),mat(0x61bb55));leaf.position.set(.08,.7,0);leaf.scale.set(.55,1.2,.35);g.add(leaf);
+ return g;
+}
+const friends=[creature(0xe85a50,-1,2),creature(0x4b91e8,1,1),creature(0xf2d34b,1.7,3)];
+const seeds=[];
+for(let i=0;i<8;i++){let a=i*Math.PI*2/8,r=6+Math.random()*4,x=Math.cos(a)*r,z=Math.sin(a)*r;let s=addMesh(new THREE.OctahedronGeometry(.28),new THREE.MeshStandardMaterial({color:0x9dfff0,emissive:0x2ad9b2,emissiveIntensity:1.3}),x,.55,z);s.userData={baseY:.55,got:false};seeds.push(s);}
+let score=0,vy=0,onGround=true,move={x:0,y:0},calling=false;
+const scoreEl=document.getElementById('score'),message=document.getElementById('message');
+function collect(){for(const s of seeds){if(!s.userData.got&&player.position.distanceTo(s.position)<1.05){s.userData.got=true;scene.remove(s);score++;scoreEl.textContent=score;if(score===8)message.textContent='Fantástico! Encontraste as 8 sementes!';}}}
+function animate(){
+ requestAnimationFrame(animate);const t=performance.now()*.001;
+ const forward=new THREE.Vector3(move.x,0,move.y);if(forward.length()>1)forward.normalize();
+ player.position.x+=forward.x*.105;player.position.z+=forward.z*.105;
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-27,27);player.position.z=THREE.MathUtils.clamp(player.position.z,-27,27);
+ if(forward.length()>.05)player.rotation.y=Math.atan2(forward.x,forward.z);
+ vy-=.018;player.position.y+=vy;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true;}
+ friends.forEach((f,i)=>{let target=player.position.clone().add(new THREE.Vector3(Math.sin(t+i)*(.9+i*.2),0,-1.1-i*.4));f.position.lerp(target,.035);f.position.y=Math.abs(Math.sin(t*3+i))*.06;});
+ seeds.forEach((s,i)=>{if(!s.userData.got){s.rotation.y+=.025;s.position.y=s.userData.baseY+Math.sin(t*2+i)*.12;}});
+ collect();
+ const desired=new THREE.Vector3(player.position.x,player.position.y+7,player.position.z+10);camera.position.lerp(desired,.06);camera.lookAt(player.position.x,player.position.y+0.6,player.position.z);
+ renderer.render(scene,camera);
+}
+animate();
+document.getElementById('jump').addEventListener('click',()=>{if(onGround){vy=.28;onGround=false;}});
+document.getElementById('call').addEventListener('click',()=>{message.textContent='As criaturinhas estão a seguir-te!';setTimeout(()=>{if(score<8)message.textContent='Encontra 8 sementes brilhantes!';},1800);});
+document.getElementById('throw').addEventListener('click',()=>{message.textContent='Aproxima-te de uma semente para a apanhar!';setTimeout(()=>{if(score<8)message.textContent='Encontra 8 sementes brilhantes!';},1800);});
+const stick=document.getElementById('stick'),knob=document.getElementById('knob');let active=false;
+function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;let d=Math.hypot(dx,dy),max=35;if(d>max){dx=dx/d*max;dy=dy/d*max;}knob.style.transform=`translate(${dx}px,${dy}px)`;move.x=dx/max;move.y=dy/max;}
+stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);setStick(e);});
+stick.addEventListener('pointermove',e=>{if(active)setStick(e);});
+function release(){active=false;move={x:0,y:0};knob.style.transform='translate(0,0)';}
+stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key===' '&&onGround){vy=.28;onGround=false;}});
+addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0;if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+})();
+</script>
+</body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Super Guerra 3D — Super Game 4.0</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#101b2b;color:white;font-family:Arial,sans-serif;overflow:hidden}
+  #game{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;top:12px;left:12px;z-index:2;background:#10243dcc;padding:10px 14px;border:1px solid #ffffff44;border-radius:14px;line-height:1.5}
+  #help{position:fixed;top:12px;right:12px;z-index:2;background:#10243dcc;padding:10px 14px;border-radius:14px;font-size:13px;max-width:210px}
+  #controls{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:3;pointer-events:none}
+  .pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px);gap:5px;pointer-events:auto}
+  button{border:1px solid #ffffff66;background:#173e69dd;color:white;border-radius:13px;font-size:20px;font-weight:bold;touch-action:none}
+  button:active{background:#287ec2}
+  .jump{width:84px;height:84px;border-radius:50%;pointer-events:auto;align-self:end;background:#147c61dd;font-size:15px}
+  #message{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:#10243dee;border:2px solid #f6d365;border-radius:18px;padding:20px;text-align:center;width:min(88vw,360px)}
+  #message button{padding:10px 18px;font-size:16px;margin-top:8px}
+  @media(min-width:800px){#controls{opacity:.75}}
+</style>
+</head>
+<body>
+<div id="hud">⭐ Moedas: <b id="score">0</b><br>🏁 Missão: apanha 8 moedas</div>
+<div id="help">Explora o vale! Usa as setas ou os botões. Evita as pedras e apanha as moedas.</div>
+<canvas id="game"></canvas>
+<div id="controls">
+  <div class="pad">
+    <span></span><button data-key="up">▲</button><span></span>
+    <button data-key="left">◀</button><button data-key="down">▼</button><button data-key="right">▶</button>
+  </div>
+  <button class="jump" data-key="jump">SALTAR</button>
+</div>
+<div id="message">
+  <h2>SUPER GUERRA 3D</h2>
+  <p>Bem-vindo ao Vale das Aventuras!</p>
+  <p>Apanha 8 moedas douradas para completares a missão.</p>
+  <button id="start">COMEÇAR</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+ if (!window.THREE) {
+   document.getElementById('message').innerHTML = '<h2>É preciso internet</h2><p>Este jogo usa a biblioteca 3D Three.js. Liga a internet e volta a abrir o ficheiro.</p>';
+   return;
+ }
+ const canvas=document.getElementById('game');
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ const scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x87ceeb);
+ scene.fog=new THREE.Fog(0x87ceeb,28,75);
+ const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,120);
+ scene.add(new THREE.HemisphereLight(0xdff5ff,0x53713a,2));
+ const sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-8,16,9);sun.castShadow=true;scene.add(sun);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x5ca34b,roughness:1}));
+ ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+ // caminho
+ const path=new THREE.Mesh(new THREE.PlaneGeometry(8,90),new THREE.MeshStandardMaterial({color:0xc9ad75}));
+ path.rotation.x=-Math.PI/2;path.position.set(0,-.08,-18);scene.add(path);
+ // árvores
+ function tree(x,z,s=1){
+   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22*s,.32*s,1.8*s,8),new THREE.MeshStandardMaterial({color:0x79502c}));
+   trunk.position.set(x,.9*s,z);trunk.castShadow=true;scene.add(trunk);
+   const leaves=new THREE.Mesh(new THREE.ConeGeometry(1.15*s,2.8*s,8),new THREE.MeshStandardMaterial({color:0x237a3b}));
+   leaves.position.set(x,2.7*s,z);leaves.castShadow=true;scene.add(leaves);
+ }
+ for(let z=-42;z<20;z+=7){tree(-7-(z%3),z,.8+(Math.abs(z)%3)*.1);tree(7+(z%4),z,.9);}
+ // rochas como obstáculos
+ const obstacles=[];
+ for(const [x,z] of [[-2,-8],[2,-16],[-2.8,-25],[2.5,-34],[0,-43]]){
+   const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.8,0),new THREE.MeshStandardMaterial({color:0x777e88,roughness:1}));
+   rock.position.set(x,.65,z);rock.scale.set(1.2,.9,1);rock.castShadow=true;scene.add(rock);obstacles.push({x,z});
+ }
+ // jogador original: corpo, cabeça e capacete
+ const player=new THREE.Group();scene.add(player);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.8,1,.48),new THREE.MeshStandardMaterial({color:0x2868d7}));
+ body.position.y=1.05;body.castShadow=true;player.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),new THREE.MeshStandardMaterial({color:0xffc58a}));
+ head.position.y=1.82;head.castShadow=true;player.add(head);
+ const helmet=new THREE.Mesh(new THREE.SphereGeometry(.42,16,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xf2b632}));
+ helmet.position.y=2.02;player.add(helmet);
+ const legMat=new THREE.MeshStandardMaterial({color:0x26344b});
+ for(const x of [-.22,.22]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.22,.55,.25),legMat);leg.position.set(x,.28,0);player.add(leg);}
+ player.position.set(0,0,3);
+ // moedas
+ const coins=[];
+ for(let i=0;i<12;i++){
+   const a=new THREE.Mesh(new THREE.TorusGeometry(.38,.12,8,18),new THREE.MeshStandardMaterial({color:0xffd52a,metalness:.65,roughness:.25,emissive:0x664400}));
+   const x=[-2.2,0,2.2][i%3],z=-5-Math.floor(i/3)*9;
+   a.position.set(x,1.2,z);a.castShadow=true;scene.add(a);coins.push(a);
+ }
+ const keys={};let score=0,started=false,vy=0,onGround=true;
+ function setKey(k,v){keys[k]=v;}
+ document.querySelectorAll('[data-key]').forEach(b=>{
+   const k=b.dataset.key;
+   b.addEventListener('pointerdown',e=>{e.preventDefault();setKey(k,true);});
+   ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>setKey(k,false)));
+ });
+ addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key))keys.up=true;if(['ArrowDown','s','S'].includes(e.key))keys.down=true;if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if(e.code==='Space')keys.jump=true;});
+ addEventListener('keyup',e=>{if(['ArrowUp','w','W'].includes(e.key))keys.up=false;if(['ArrowDown','s','S'].includes(e.key))keys.down=false;if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false;if(e.code==='Space')keys.jump=false;});
+ document.getElementById('start').onclick=()=>{started=true;document.getElementById('message').style.display='none';};
+ function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
+ addEventListener('resize',resize);
+ function animate(){
+   requestAnimationFrame(animate);
+   const t=performance.now()*.001;
+   coins.forEach(c=>{c.rotation.y+=.035;c.rotation.x=.25*Math.sin(t*2);});
+   if(started){
+     let dx=0,dz=0; if(keys.left)dx-=1;if(keys.right)dx+=1;if(keys.up)dz-=1;if(keys.down)dz+=1;
+     const len=Math.hypot(dx,dz)||1;dx/=len;dz/=len;
+     const nx=THREE.MathUtils.clamp(player.position.x+dx*.13,-4.5,4.5);
+     const nz=THREE.MathUtils.clamp(player.position.z+dz*.13,-48,8);
+     let blocked=obstacles.some(o=>Math.hypot(nx-o.x,nz-o.z)<1.25);
+     if(!blocked){player.position.x=nx;player.position.z=nz;}
+     if((keys.jump||keys.jump===true)&&onGround){vy=.19;onGround=false;keys.jump=false;}
+     player.position.y+=vy;vy-=.009;if(player.position.y<=0){player.position.y=0;vy=0;onGround=true;}
+     player.rotation.y=Math.atan2(dx,dz);
+     coins.forEach(c=>{if(c.visible&&player.position.distanceTo(c.position)<1.25){c.visible=false;score++;document.getElementById('score').textContent=score;if(score>=8){started=false;document.getElementById('message').innerHTML='<h2>MISSÃO COMPLETA! ⭐</h2><p>Apanhaste 8 moedas! Excelente exploração.</p><button onclick="location.reload()">JOGAR OUTRA VEZ</button>';document.getElementById('message').style.display='block';}}});
+   }
+   camera.position.lerp(new THREE.Vector3(player.position.x,player.position.y+5.5,player.position.z+9),.08);
+   camera.lookAt(player.position.x,player.position.y+1,player.position.z-3);
+   renderer.render(scene,camera);
+ }
+ animate();
+})();
+</script>
+</body>
+</html>

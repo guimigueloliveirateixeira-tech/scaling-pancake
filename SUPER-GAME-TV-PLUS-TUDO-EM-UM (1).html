@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111936">
+  <title>SUPER GAME TV — Oficina Criativa</title>
+  <style>
+*{box-sizing:border-box} :root{font-family:Arial,sans-serif;color-scheme:dark} body{margin:0;background:#0b1024;color:#f5f6ff;background-image:radial-gradient(ellipse at 75% 0%,#283b79 0,transparent 42%)}button,input,select{font:inherit}button{border:1px solid #ffffff24;background:#27345f;color:#fff;padding:11px 15px;border-radius:12px;font-weight:700;cursor:pointer}button:hover:not(:disabled){filter:brightness(1.2)}button:disabled{opacity:.5;cursor:not-allowed}.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 5%;background:#0b1024ed;border-bottom:1px solid #ffffff20;backdrop-filter:blur(12px)}.brand{font-weight:900;font-size:1.2rem;color:white;text-decoration:none}.brand span{color:#8e9bff}nav{display:flex;gap:7px;flex-wrap:wrap}.nav{background:transparent;padding:9px 12px}.nav.active{background:#5668e9}.page{width:min(1160px,92%);margin:34px auto 60px}.hidden{display:none!important}.hero{min-height:520px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:24px;padding:clamp(22px,5vw,58px);border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(135deg,#192653,#171b3d 65%,#30235b);overflow:hidden}.eyebrow{color:#aab5ff;font-size:.78rem;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(2.6rem,7vw,5.3rem);line-height:1.02;margin:12px 0}.hero h1 span{color:#9eabff}.hero-copy>p:not(.eyebrow),.section-head>p:not(.eyebrow){color:#cbd2f5;line-height:1.6}.big{margin:12px 8px 0 0;padding:14px 20px}.primary{background:linear-gradient(110deg,#7257ed,#358fe7);border:0}.secondary{background:#ffffff12}.hero-art{position:relative;min-height:270px;display:grid;place-items:center}.planet{font-size:clamp(7rem,18vw,13rem);filter:drop-shadow(0 20px 25px #0008);animation:float 4s ease-in-out infinite}.orb{position:absolute;font-size:2.4rem;animation:float 3s ease-in-out infinite}.orb1{top:12%;right:12%}.orb2{bottom:15%;left:10%}.orb3{top:55%;right:4%}@keyframes float{50%{transform:translateY(-13px) rotate(5deg)}}.feature-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}.feature-row article,.game-card,.toolbox,.editor,.account-box{background:#ffffff0c;border:1px solid #ffffff20;border-radius:18px;padding:18px}.feature-row b,.feature-row span{display:block}.feature-row span{font-size:.9rem;color:#bac4ef;margin-top:6px}.section-head{margin:0 0 22px}.section-head h2{font-size:clamp(2rem,5vw,3rem);margin:6px 0}.section-head p{margin:6px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px}.game-card h3{margin:12px 0 6px}.game-card p{color:#c4cbed;min-height:60px;line-height:1.5}.game-icon{height:85px;border-radius:14px;display:grid;place-items:center;font-size:3rem}.blue{background:#253e77}.purple{background:#49346f}.pink{background:#71385e}.green{background:#285d55}.orange{background:#76502e}.teal{background:#235e68}.red{background:#743c48}.yellow{background:#74652f}.muted{opacity:.75}.soon{display:inline-block;padding:8px 12px;border-radius:10px;background:#ffffff14;color:#d5dcff;font-size:.9rem}.stage{margin-top:24px;padding:20px;border:1px solid #ffffff25;border-radius:18px;background:#151e40}.stage-head{display:flex;justify-content:space-between;align-items:center}.play-area{margin-top:12px}.game-field{height:260px;max-width:700px;position:relative;overflow:hidden;border-radius:16px;border:2px solid #7188d7;background:linear-gradient(#6bc4e7 0 68%,#5b9c55 68%)}#player,.star{position:absolute;font-size:2rem;left:8%;top:70%;transition:left .12s,top .12s}.star{left:75%;top:25%}.game-controls{display:flex;gap:8px;margin-top:10px}.robot-list{display:grid;gap:10px;max-width:420px}.robot-list label{display:flex;align-items:center;gap:10px}.robot-list input{flex:1}.creator-layout{display:grid;grid-template-columns:250px 1fr;gap:16px}.toolbox label,.account-box label,.paint-tools label{display:block;color:#cbd3f5;font-weight:700;margin:10px 0 6px}.toolbox input,.toolbox select,.account-box input{width:100%;padding:11px;border:1px solid #6475bd;border-radius:10px;background:#0e1531;color:white}.toolbox h3{margin:22px 0 10px}.pieces{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pieces button{padding:10px 6px}.full{width:100%;margin-top:10px}.editor{min-width:0}.editor-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}.editor-top span,.message{color:#b9c7ff;font-size:.9rem}.build-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;padding:7px;border-radius:12px;background:#0a1026;touch-action:manipulation}.cell{aspect-ratio:1;border:1px solid #ffffff12;border-radius:5px;background:#172445;display:grid;place-items:center;font-size:clamp(.75rem,2vw,1.35rem);cursor:pointer;user-select:none}.cell:active{background:#3a4b83}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.paint-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.paint-tools label{display:flex;align-items:center;gap:8px;margin:0}#paint-canvas{display:block;width:100%;height:auto;max-height:65vh;background:white;border-radius:14px;touch-action:none;cursor:crosshair}.account-box{max-width:650px}.account-icon{font-size:3rem}.login-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.login-list button{text-align:left}.safety-note{padding:12px;border-radius:12px;background:#5a47241c;color:#f0d99c;font-size:.9rem;line-height:1.5}hr{border:0;border-top:1px solid #ffffff20;margin:24px 0}footer{text-align:center;padding:25px;color:#aab4dc}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:180px}.planet{font-size:8rem}.feature-row{grid-template-columns:1fr}.creator-layout{grid-template-columns:1fr}.topbar{justify-content:center}nav{justify-content:center}.page{margin-top:20px}.build-grid{gap:2px;padding:4px}.cell{border-radius:3px}.login-list{grid-template-columns:1fr}}
+  </style>
+  <script defer>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+const grid=document.getElementById('build-grid');let selected='🟩';let eraseMode=false;const cells=[];
+for(let i=0;i<80;i++){const c=document.createElement('button');c.type='button';c.className='cell';c.setAttribute('aria-label',`Bloco ${i+1}`);c.addEventListener('click',()=>{c.textContent=eraseMode?'':selected;});grid.appendChild(c);cells.push(c);}
+document.querySelectorAll('[data-piece]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.piece;eraseMode=false;document.getElementById('piece-status').textContent=`Peça escolhida: ${selected}`;}));
+document.getElementById('erase').addEventListener('click',()=>{eraseMode=true;document.getElementById('piece-status').textContent='Modo de apagar';});
+document.getElementById('clear-map').addEventListener('click',()=>cells.forEach(c=>c.textContent=''));
+const projectName=document.getElementById('project-name');projectName.addEventListener('input',()=>document.getElementById('canvas-name').textContent=projectName.value||'Projeto sem nome');
+function projectData(){return {name:projectName.value,type:document.getElementById('project-type').value,grid:cells.map(c=>c.textContent),version:1};}
+document.getElementById('save-project').addEventListener('click',()=>{try{localStorage.setItem('superGameProject',JSON.stringify(projectData()));document.getElementById('save-message').textContent='Projeto guardado neste dispositivo!';}catch{document.getElementById('save-message').textContent='Não foi possível guardar neste navegador.';}});
+document.getElementById('download-project').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(projectData(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meu-projeto-super-game.json';a.click();URL.revokeObjectURL(a.href);});
+document.getElementById('play-project').addEventListener('click',()=>{document.getElementById('save-message').textContent='Pré-visualização do cenário: as peças que colocaste aparecem na grelha acima.';});
+try{const saved=JSON.parse(localStorage.getItem('superGameProject')||'null');if(saved){projectName.value=saved.name||projectName.value;document.getElementById('canvas-name').textContent=projectName.value;cells.forEach((c,i)=>c.textContent=saved.grid?.[i]||'');}}catch{}
+document.querySelectorAll('[data-launch]').forEach(b=>b.addEventListener('click',()=>{const stage=document.getElementById('game-stage');stage.classList.remove('hidden');document.getElementById('stage-title').textContent=b.dataset.launch==='robots'?'Amigos Robôs':'Super Game — Aventura';document.getElementById('adventure').classList.toggle('hidden',b.dataset.launch!=='aventura');document.getElementById('robots').classList.toggle('hidden',b.dataset.launch!=='robots');stage.scrollIntoView({behavior:'smooth'});}));
+document.getElementById('close-stage').addEventListener('click',()=>document.getElementById('game-stage').classList.add('hidden'));
+let x=8,y=70,score=0;const player=document.getElementById('player'),star=document.getElementById('star');
+function move(dx,dy){x=Math.max(0,Math.min(90,x+dx));y=Math.max(5,Math.min(85,y+dy));player.style.left=x+'%';player.style.top=y+'%';if(Math.abs(x-parseFloat(star.style.left||75))<9&&Math.abs(y-parseFloat(star.style.top||25))<12){score++;document.getElementById('score').textContent='Estrelas: '+score;star.style.left=(8+Math.random()*78)+'%';star.style.top=(10+Math.random()*70)+'%';}}
+[['left',-5,0],['right',5,0],['up',0,-6],['down',0,6]].forEach(([id,dx,dy])=>document.getElementById(id).addEventListener('click',()=>move(dx,dy)));
+document.addEventListener('keydown',e=>{if(document.getElementById('jogos').classList.contains('hidden'))return;({ArrowLeft:()=>move(-5,0),ArrowRight:()=>move(5,0),ArrowUp:()=>move(0,-6),ArrowDown:()=>move(0,6)})[e.key]?.();});
+document.getElementById('save-robots').addEventListener('click',()=>{const names=[1,2,3].map(n=>document.getElementById('robot'+n).value.trim()||'Robô '+n);document.getElementById('robot-message').textContent='Nomes guardados: '+names.join(', ');});
+const canvas=document.getElementById('paint-canvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);let drawing=false,last=null,eraser=false;
+function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
+canvas.addEventListener('pointerdown',e=>{drawing=true;last=point(e);canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.lineWidth=Number(document.getElementById('brush-size').value);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=eraser?'#ffffff':document.getElementById('paint-color').value;ctx.stroke();last=p;});
+function stopDraw(){drawing=false;last=null;}canvas.addEventListener('pointerup',stopDraw);canvas.addEventListener('pointercancel',stopDraw);
+document.getElementById('paint-erase').addEventListener('click',()=>{eraser=!eraser;document.getElementById('paint-erase').textContent=eraser?'Voltar a pintar':'Borracha';});
+document.getElementById('paint-clear').addEventListener('click',()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);});
+document.getElementById('paint-download').addEventListener('click',()=>{const a=document.createElement('a');a.download='desenho-super-game.png';a.href=canvas.toDataURL('image/png');a.click();document.getElementById('paint-message').textContent='Desenho preparado para guardar!';});
+document.getElementById('save-nickname').addEventListener('click',()=>{const n=document.getElementById('nickname').value.trim();if(!n){document.getElementById('account-message').textContent='Escreve primeiro um nome de jogador.';return;}try{localStorage.setItem('superGameNickname',n);document.getElementById('account-message').textContent='Nome guardado neste dispositivo: '+n;}catch{document.getElementById('account-message').textContent='Não foi possível guardar o nome.';}});
+try{document.getElementById('nickname').value=localStorage.getItem('superGameNickname')||'';}catch{}
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-page="inicio">🎮 SUPER GAME <span>TV+</span></a>
+  <nav>
+    <button class="nav active" data-page="inicio">Início</button>
+    <button class="nav" data-page="jogos">Jogos</button>
+    <button class="nav" data-page="oficina">Criar jogos</button>
+    <button class="nav" data-page="pintura">Pintar</button>
+    <button class="nav" data-page="conta">Conta</button>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="page hero">
+    <div class="hero-copy">
+      <p class="eyebrow">IMAGINA · CONSTRÓI · JOGA</p>
+      <h1>O teu mundo.<br><span>As tuas ideias.</span></h1>
+      <p>Uma oficina para inventar jogos, construir cenários, desenhar e experimentar.</p>
+      <button class="big primary" data-page="oficina">✨ Começar a criar</button>
+      <button class="big secondary" data-page="jogos">Ver jogos</button>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="planet">🌍</div><div class="orb orb1">⭐</div><div class="orb orb2">🧱</div><div class="orb orb3">🎨</div></div>
+    <div class="feature-row">
+      <article><b>🧩 Criador</b><span>Faz o teu próprio jogo</span></article>
+      <article><b>🏗️ Construção</b><span>Cria mapas e cenários</span></article>
+      <article><b>💾 Guardar</b><span>Guarda neste dispositivo</span></article>
+    </div>
+  </section>
+
+  <section id="jogos" class="page hidden">
+    <div class="section-head"><p class="eyebrow">A TUA COLEÇÃO</p><h2>Biblioteca de jogos</h2><p>Escolhe uma experiência para abrir.</p></div>
+    <div class="cards">
+      <article class="game-card"><div class="game-icon blue">🌍</div><h3>Super Game — Aventura</h3><p>Explora e apanha estrelas no pequeno jogo de demonstração.</p><button class="primary" data-launch="aventura">Jogar</button></article>
+      <article class="game-card"><div class="game-icon purple">🧱</div><h3>Oficina de Construção</h3><p>Experimenta colocar blocos no teu cenário.</p><button data-page="oficina">Construir</button></article>
+      <article class="game-card"><div class="game-icon pink">🎨</div><h3>Estúdio de Pintura</h3><p>Desenha e pinta no teu próprio quadro.</p><button data-page="pintura">Desenhar</button></article>
+      <article class="game-card"><div class="game-icon green">🤖</div><h3>Amigos Robôs</h3><p>Inventa nomes para os teus ajudantes.</p><button data-launch="robots">Ver robôs</button></article>
+      <article class="game-card muted"><div class="game-icon orange">🪙</div><h3>Jogo das Moedas</h3><p>Espaço reservado para uma próxima versão.</p><span class="soon">A preparar</span></article>
+      <article class="game-card muted"><div class="game-icon teal">🏙️</div><h3>LEGO City</h3><p>Espaço reservado para uma próxima versão.</p><span class="soon">A preparar</span></article>
+      <article class="game-card muted"><div class="game-icon red">🧭</div><h3>Aventura da Dora</h3><p>Espaço reservado para uma próxima versão.</p><span class="soon">A preparar</span></article>
+      <article class="game-card muted"><div class="game-icon yellow">🌈</div><h3>Aventura de Pigmentos</h3><p>Espaço reservado para uma próxima versão.</p><span class="soon">A preparar</span></article>
+    </div>
+    <div id="game-stage" class="stage hidden">
+      <div class="stage-head"><h3 id="stage-title">Jogo</h3><button class="secondary" id="close-stage">Fechar</button></div>
+      <div id="adventure" class="play-area hidden">
+        <p>Usa as setas ou os botões para apanhar estrelas. Este é um pequeno jogo de demonstração.</p>
+        <div class="game-field" id="game-field"><div id="player">🧑‍🚀</div><div class="star" id="star">⭐</div></div>
+        <div class="game-controls"><button id="left">←</button><button id="up">↑</button><button id="down">↓</button><button id="right">→</button></div>
+        <p id="score">Estrelas: 0</p>
+      </div>
+      <div id="robots" class="play-area hidden"><p>Os teus ajudantes:</p><div class="robot-list"><label>🤖 Robô 1 <input id="robot1" value="Rubi" maxlength="16"></label><label>🦾 Robô 2 <input id="robot2" value="Pixel" maxlength="16"></label><label>🚀 Robô 3 <input id="robot3" value="Astro" maxlength="16"></label></div><button id="save-robots" class="primary">Guardar nomes</button><p id="robot-message" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <section id="oficina" class="page hidden">
+    <div class="section-head"><p class="eyebrow">ESTÚDIO DE CRIAÇÃO</p><h2>Constrói o teu jogo</h2><p>Escolhe um tipo de projeto, dá-lhe um nome e começa a criar.</p></div>
+    <div class="creator-layout">
+      <aside class="toolbox">
+        <label for="project-name">Nome do projeto</label><input id="project-name" maxlength="30" value="O meu primeiro jogo">
+        <label for="project-type">Tipo de projeto</label>
+        <select id="project-type"><option value="plataforma">Aventura de plataformas</option><option value="construcao">Mundo de construção</option><option value="livre">Mundo livre</option></select>
+        <h3>Peças para colocar</h3>
+        <div class="pieces">
+          <button data-piece="🟩">🟩 Relva</button><button data-piece="🟫">🟫 Terra</button><button data-piece="🧱">🧱 Tijolo</button><button data-piece="⭐">⭐ Estrela</button><button data-piece="🌳">🌳 Árvore</button><button data-piece="🏠">🏠 Casa</button><button data-piece="💧">💧 Água</button><button data-piece="🚩">🚩 Bandeira</button>
+        </div>
+        <button id="erase" class="secondary full">🧽 Apagar modo</button>
+        <button id="clear-map" class="secondary full">Limpar cenário</button>
+      </aside>
+      <div class="editor">
+        <div class="editor-top"><b id="canvas-name">O meu primeiro jogo</b><span id="piece-status">Escolhe uma peça</span></div>
+        <div id="build-grid" class="build-grid" aria-label="Grelha de construção"></div>
+        <div class="editor-actions"><button id="save-project" class="primary">💾 Guardar projeto</button><button id="download-project">⬇️ Exportar projeto</button><button id="play-project">▶ Testar cenário</button></div>
+        <p id="save-message" class="message" aria-live="polite">O teu projeto fica guardado neste dispositivo quando carregares em Guardar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pintura" class="page hidden">
+    <div class="section-head"><p class="eyebrow">ESTÚDIO DE ARTE</p><h2>Desenha e pinta</h2><p>Cria um desenho com o dedo, rato ou caneta tátil.</p></div>
+    <div class="paint-tools">
+      <label>Cor <input type="color" id="paint-color" value="#5b6cff"></label>
+      <label>Tamanho <input type="range" id="brush-size" min="2" max="36" value="8"></label>
+      <button id="paint-erase" class="secondary">Borracha</button><button id="paint-clear" class="secondary">Limpar</button><button id="paint-download" class="primary">Guardar desenho</button>
+    </div>
+    <canvas id="paint-canvas" width="900" height="480"></canvas>
+    <p id="paint-message" class="message" aria-live="polite">O desenho pode ser guardado como imagem PNG.</p>
+  </section>
+
+  <section id="conta" class="page hidden">
+    <div class="section-head"><p class="eyebrow">PERFIL</p><h2>A tua conta</h2><p>Podes usar a oficina sem criar uma conta.</p></div>
+    <div class="account-box">
+      <div class="account-icon">👤</div><h3>Perfil local</h3>
+      <label for="nickname">Nome de jogador</label><input id="nickname" maxlength="24" placeholder="Escolhe um nome">
+      <button id="save-nickname" class="primary">Guardar nome neste dispositivo</button>
+      <p id="account-message" class="message" aria-live="polite"></p>
+      <hr>
+      <h3>Entrar com outras contas</h3>
+      <p>O acesso com Google, Samsung, Apple e outras contas precisa de configuração oficial e autorização de um adulto. Esta versão ainda não liga a esses serviços.</p>
+      <div class="login-list"><button disabled>G Google — por configurar</button><button disabled>Samsung — por configurar</button><button disabled>Apple — por configurar</button><button disabled>Microsoft — por configurar</button></div>
+      <p class="safety-note">Nunca escrevas aqui a tua palavra-passe nem partilhes códigos de verificação. Para configurar um início de sessão verdadeiro, pede ajuda a um adulto.</p>
+    </div>
+  </section>
+</main>
+<footer>SUPER GAME TV+ · Oficina criativa de demonstração</footer>
+</body>
+</html>

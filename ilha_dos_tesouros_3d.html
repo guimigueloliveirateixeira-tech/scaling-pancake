@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Ilha dos Tesouros 3D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#72c9e8;color:white}
+canvas{display:block;width:100vw;height:100vh}
+#hud{position:fixed;top:12px;left:12px;padding:10px 14px;background:#10364bdc;border-radius:14px;z-index:2;line-height:1.5}
+#tip{position:fixed;right:12px;top:12px;max-width:185px;padding:10px;background:#10364bdc;border-radius:14px;font-size:13px;z-index:2}
+#controls{position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;z-index:3;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px);gap:5px;pointer-events:auto}
+button{border:1px solid #ffffff77;background:#174d70dd;color:white;border-radius:13px;font-size:20px;font-weight:bold;touch-action:none}
+button:active{background:#267fa4}.jump{width:82px;height:82px;border-radius:50%;align-self:end;background:#14785bdd;font-size:14px;pointer-events:auto}
+#panel{position:fixed;inset:0;display:grid;place-items:center;background:#06253866;z-index:5}
+.card{width:min(88vw,360px);padding:22px;text-align:center;border-radius:20px;background:#10364bf2;border:2px solid #ffe08a}
+.card button{padding:11px 20px;font-size:16px}
+</style>
+</head>
+<body>
+<div id="hud">🪙 Tesouros: <b id="score">0</b> / 8<br>🧭 Explora a ilha!</div>
+<div id="tip">Usa as setas para passear pela ilha e aproxima-te dos baús dourados.</div>
+<div id="controls">
+ <div class="pad">
+  <span></span><button data-k="up">▲</button><span></span>
+  <button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button>
+ </div>
+ <button class="jump" data-k="jump">SALTAR</button>
+</div>
+<div id="panel"><div class="card"><h2>🏝️ ILHA DOS TESOUROS 3D</h2><p>Bem-vindo à ilha! Encontra os 8 tesouros escondidos.</p><button id="go">COMEÇAR A EXPLORAR</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{if(!window.THREE){document.querySelector('.card').innerHTML='<h2>É preciso Internet</h2><p>Liga a Internet e abre novamente o jogo para carregar o cenário 3D.</p>';return;}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x75cbe9);scene.fog=new THREE.Fog(0x75cbe9,35,85);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,120);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdff8ff,0x557044,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(-10,18,8);sun.castShadow=true;scene.add(sun);
+const water=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.MeshStandardMaterial({color:0x168fbd,roughness:.5}));water.rotation.x=-Math.PI/2;water.position.y=-.35;scene.add(water);
+const sand=new THREE.Mesh(new THREE.CylinderGeometry(19,20,1.1,48),new THREE.MeshStandardMaterial({color:0xe8cf88}));sand.position.y=.05;sand.receiveShadow=true;scene.add(sand);
+const grass=new THREE.Mesh(new THREE.CylinderGeometry(12,13,.35,40),new THREE.MeshStandardMaterial({color:0x65a94c}));grass.position.y=.72;grass.receiveShadow=true;scene.add(grass);
+function palm(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.3*s,3*s,8),new THREE.MeshStandardMaterial({color:0x93602f}));trunk.position.set(x,1.5*s+.7,z);trunk.rotation.z=.12;trunk.castShadow=true;scene.add(trunk);
+for(let i=0;i<6;i++){let leaf=new THREE.Mesh(new THREE.ConeGeometry(.42*s,3*s,5),new THREE.MeshStandardMaterial({color:0x21834a}));leaf.position.set(x+Math.cos(i*Math.PI/3)*.95*s,3.1*s+.7,z+Math.sin(i*Math.PI/3)*.95*s);leaf.rotation.z=Math.PI/2;leaf.rotation.y=i*Math.PI/3;leaf.castShadow=true;scene.add(leaf);}}
+[[-8,-7],[8,-8],[-9,5],[9,5],[-2,-10],[3,9]].forEach((p,i)=>palm(p[0],p[1],.8+(i%2)*.25));
+const player=new THREE.Group();scene.add(player);
+const torso=new THREE.Mesh(new THREE.BoxGeometry(.8,1,.5),new THREE.MeshStandardMaterial({color:0x2467d6}));torso.position.y=1.1;torso.castShadow=true;player.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.38,16,12),new THREE.MeshStandardMaterial({color:0xffc58a}));head.position.y=1.9;head.castShadow=true;player.add(head);
+const hat=new THREE.Mesh(new THREE.ConeGeometry(.48,.55,8),new THREE.MeshStandardMaterial({color:0xe9a52c}));hat.position.y=2.35;player.add(hat);
+player.position.set(0,.9,5);
+const chests=[];const spots=[[-7,-4],[6,-3],[-3,-8],[9,2],[-8,4],[3,8],[0,-1],[5,-9]];
+spots.forEach(([x,z])=>{const g=new THREE.Group();const box=new THREE.Mesh(new THREE.BoxGeometry(1.05,.7,.75),new THREE.MeshStandardMaterial({color:0x8b4e24}));box.position.y=.45;box.castShadow=true;g.add(box);const lid=new THREE.Mesh(new THREE.BoxGeometry(1.1,.22,.8),new THREE.MeshStandardMaterial({color:0xe7b83f,metalness:.3}));lid.position.y=.88;g.add(lid);const band=new THREE.Mesh(new THREE.BoxGeometry(.16,.95,.82),new THREE.MeshStandardMaterial({color:0xf5d35d,metalness:.5}));band.position.set(0,.52,0);g.add(band);g.position.set(x,.9,z);scene.add(g);chests.push(g);});
+const keys={};document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+addEventListener('keydown',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right', ' ':'jump'};if(m[e.key]||m[e.key.toLowerCase()])keys[m[e.key]||m[e.key.toLowerCase()]]=true;});
+addEventListener('keyup',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',' ':'jump'};if(m[e.key]||m[e.key.toLowerCase()])keys[m[e.key]||m[e.key.toLowerCase()]]=false;});
+let score=0,playing=false,vy=0,grounded=true;document.getElementById('go').onclick=()=>{playing=true;document.getElementById('panel').style.display='none';};
+function tick(){requestAnimationFrame(tick);const t=performance.now()*.001;
+if(playing){let dx=(keys.right?1:0)-(keys.left?1:0),dz=(keys.down?1:0)-(keys.up?1:0),l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;player.position.x=THREE.MathUtils.clamp(player.position.x+dx*.13,-11,11);player.position.z=THREE.MathUtils.clamp(player.position.z+dz*.13,-11,11);if(keys.jump&&grounded){vy=.2;grounded=false;keys.jump=false;}player.position.y+=vy;vy-=.009;if(player.position.y<.9){player.position.y=.9;vy=0;grounded=true;}if(dx||dz)player.rotation.y=Math.atan2(dx,dz);
+chests.forEach(c=>{if(c.visible&&player.position.distanceTo(c.position)<1.6){c.visible=false;score++;document.getElementById('score').textContent=score;if(score===8){playing=false;document.querySelector('.card').innerHTML='<h2>🏆 TESOUROS ENCONTRADOS!</h2><p>Descobriste todos os 8 baús da ilha!</p><button onclick="location.reload()">JOGAR OUTRA VEZ</button>';document.getElementById('panel').style.display='grid';}}});}
+camera.position.lerp(new THREE.Vector3(player.position.x,player.position.y+6,player.position.z+10),.08);camera.lookAt(player.position.x,player.position.y+1,player.position.z-2);
+renderer.render(scene,camera);}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});tick();
+})();
+</script>
+</body></html>

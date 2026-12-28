@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10172b">
+<title>Super Game 13.0 — ULTRA 3D</title>
+<style>
+:root{--bg:#10172b;--panel:#1b2745;--cyan:#5ee7ff;--gold:#ffd45e;--text:#f5f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24365e,#10172b 65%);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#10172beF;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff20}
+.logo{font-size:clamp(20px,4vw,30px);font-weight:900;letter-spacing:.5px}.logo span{color:var(--cyan)}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,input{font:inherit}button{border:0;border-radius:12px;padding:10px 14px;background:#34466f;color:white;font-weight:700;cursor:pointer}button:active{transform:scale(.97)}button.primary{background:linear-gradient(120deg,#00a9ce,#5865ed)}button.gold{background:linear-gradient(120deg,#ffbd35,#ff7c42);color:#241600}button:disabled{opacity:.5}
+main{max-width:1250px;margin:auto;padding:16px}.panel{background:#1b2745dd;border:1px solid #ffffff20;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 35px #0003}
+h1,h2,h3{margin:5px 0 12px}p{line-height:1.5;color:#d9e3ff}.muted{color:#aebcde;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{background:linear-gradient(145deg,#2c416d,#202c4c);border:1px solid #ffffff22;border-radius:16px;padding:15px;min-height:110px}.tile .emoji{font-size:30px}.tile h3{margin:5px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}input{min-width:0;flex:1;background:#0d1730;border:1px solid #61749e;color:white;border-radius:10px;padding:11px}
+#sceneWrap{height:min(62vh,600px);min-height:330px;position:relative;overflow:hidden;border-radius:18px;background:#111b34;border:1px solid #ffffff30}
+#scene{width:100%;height:100%;display:block;touch-action:none}.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.hud span{background:#10172bdc;padding:7px 10px;border-radius:10px;font-size:13px}
+#status{color:#a7f4ff;min-height:22px;font-size:14px}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}.controls button{min-width:58px;min-height:48px;font-size:20px;touch-action:none}
+.hidden{display:none!important}.small{font-size:12px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#34466f;color:#ccefff;font-size:12px}
+footer{text-align:center;padding:25px;color:#aebcde}
+@media(min-width:850px){main{padding:24px}#sceneWrap{height:65vh}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🎮 SUPER <span>GAME</span> <small class="tag">13.0 ULTRA 3D</small></div>
+ <nav>
+  <button onclick="show('home')">Início</button><button onclick="show('world')">Mundo 3D</button><button onclick="show('games')">Jogos</button><button onclick="show('create')">Criar</button><button onclick="show('online')">Online</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page">
+ <div class="panel">
+  <h1>Bem-vindo ao Super Game!</h1>
+  <p>Explora mundos, joga desafios, cria as tuas ideias e convida pessoas para uma sala online privada.</p>
+  <div class="row"><button class="primary" onclick="show('world')">🚀 Entrar no mundo 3D</button><button class="gold" onclick="show('online')">🌐 Jogar com amigos</button><button onclick="fullScreen()">📺 Ecrã inteiro para TV</button></div>
+ </div>
+ <div class="grid">
+  <div class="tile"><div class="emoji">🌲</div><h3>Bosque dos Exploradores</h3><p class="muted">Descobre caminhos e cristais.</p></div>
+  <div class="tile"><div class="emoji">💎</div><h3>Vale dos Cristais</h3><p class="muted">Procura tesouros brilhantes.</p></div>
+  <div class="tile"><div class="emoji">🏝️</div><h3>Ilha dos Tesouros</h3><p class="muted">Uma aventura numa ilha.</p></div>
+  <div class="tile"><div class="emoji">🧱</div><h3>Cidade de Blocos</h3><p class="muted">Constrói e inventa.</p></div>
+  <div class="tile"><div class="emoji">🐠</div><h3>Mundo Submarino</h3><p class="muted">Explora o fundo do mar.</p></div>
+  <div class="tile"><div class="emoji">🎄</div><h3>Floresta de Natal</h3><p class="muted">Encontra presentes escondidos.</p></div>
+ </div>
+</section>
+
+<section id="world" class="page hidden">
+ <div class="panel">
+  <div class="row" style="justify-content:space-between"><div><h2>🌍 Mundo ULTRA 3D</h2><p class="muted">Move-te com WASD ou setas. No tablet, usa os botões.</p></div><span class="tag" id="playerCount">1 jogador</span></div>
+  <div id="sceneWrap"><canvas id="scene"></canvas><div class="hud"><span id="worldName">🌲 Bosque dos Exploradores</span><span id="coins">🪙 0 cristais</span></div></div>
+  <div class="controls">
+   <button data-move="forward">⬆️</button><button data-move="left">⬅️</button><button data-move="back">⬇️</button><button data-move="right">➡️</button><button data-move="jump">⤴️</button>
+  </div>
+  <div class="row" style="margin-top:10px"><button onclick="changeWorld(0)">🌲 Bosque</button><button onclick="changeWorld(1)">💎 Cristais</button><button onclick="changeWorld(2)">🏝️ Ilha</button><button onclick="changeWorld(3)">🧱 Cidade</button><button onclick="changeWorld(4)">🐠 Submarino</button><button onclick="changeWorld(5)">🎄 Natal</button></div>
+ </div>
+</section>
+
+<section id="games" class="page hidden">
+ <div class="panel"><h2>🕹️ Jogos do Super Game</h2><p class="muted">Aqui ficam os espaços dos jogos antigos e dos novos. Para recuperares um jogo antigo completo, tens de voltar a colocar o respetivo ficheiro ou código nesta página.</p>
+ <div class="grid" id="gameList">
+  <div class="tile"><div class="emoji">🧭</div><h3>Caça ao Tesouro</h3><p class="muted">Encontra os cristais no mundo 3D.</p><button onclick="show('world')">Jogar</button></div>
+  <div class="tile"><div class="emoji">🧠</div><h3>Jogo da Memória</h3><p class="muted">Encontra os pares.</p><button onclick="memoryGame()">Começar</button></div>
+  <div class="tile"><div class="emoji">➕</div><h3>Desafio de Matemática</h3><p class="muted">Resolve uma conta.</p><button onclick="mathGame()">Começar</button></div>
+  <div class="tile"><div class="emoji">🎨</div><h3>Estúdio de Pintura</h3><p class="muted">Abre o teu editor e desenha.</p><button onclick="show('create')">Abrir</button></div>
+  <div class="tile"><div class="emoji">🚗</div><h3>Corrida de Ideias</h3><p class="muted">Cria o teu próprio desafio.</p><button onclick="show('create')">Criar</button></div>
+  <div class="tile"><div class="emoji">🧩</div><h3>Aventura dos Pigmentos</h3><p class="muted">Espaço para a tua aventura.</p><button onclick="show('world')">Explorar</button></div>
+  <div class="tile"><div class="emoji">🧱</div><h3>Cidade LEGO — Demo</h3><p class="muted">Constrói ideias com blocos.</p><button onclick="show('world')">Explorar</button></div>
+  <div class="tile"><div class="emoji">🧸</div><h3>Aventura da Dora — Demo</h3><p class="muted">Espaço para a tua aventura.</p><button onclick="show('world')">Explorar</button></div>
+ </div></div>
+</section>
+
+<section id="create" class="page hidden">
+ <div class="panel"><h2>🛠️ Oficina de criação</h2><p>Cria um cartão para guardar a ideia do teu jogo neste tablet. Isto guarda o nome e a descrição; ainda não transforma automaticamente a ideia num jogo completo.</p>
+ <div class="row"><input id="newTitle" placeholder="Nome do teu jogo"><input id="newDesc" placeholder="O que acontece no jogo?"><button class="primary" onclick="addGame()">＋ Criar jogo</button></div>
+ <div id="myGames" class="grid" style="margin-top:14px"></div>
+ </div>
+ <div class="panel"><h3>🎨 Pequeno estúdio de desenho</h3><canvas id="paint" width="700" height="300" style="width:100%;background:white;border-radius:12px;touch-action:none"></canvas><div class="row" style="margin-top:8px"><input type="color" id="paintColor" value="#2878ff" style="max-width:70px"><button onclick="clearPaint()">Limpar</button><button onclick="savePaint()">Guardar desenho</button></div></div>
+</section>
+
+<section id="online" class="page hidden">
+ <div class="panel"><h2>🌐 Jogar pela Internet</h2><p>Cria uma sala e partilha o código com amigos. Todos precisam de Internet e de abrir esta página. Usa apenas uma alcunha — não escrevas o teu nome completo, morada, escola, telefone ou email.</p>
+  <div class="row"><input id="nickname" maxlength="16" placeholder="Alcunha (ex.: Explorador7)"><button class="primary" onclick="hostRoom()">Criar sala</button></div>
+  <div class="row" style="margin-top:9px"><input id="roomCode" maxlength="6" placeholder="Código da sala"><button class="gold" onclick="joinRoom()">Entrar na sala</button></div>
+  <div id="status">Ainda não estás ligado a uma sala.</div>
+  <div class="row"><button onclick="copyRoom()">Copiar convite</button><button onclick="leaveRoom()">Sair da sala</button></div>
+  <p class="muted small">O modo online usa PeerJS para estabelecer ligações entre jogadores. Depende do serviço de ligação e da rede de cada pessoa. Não tem chat público nesta versão. Mantém o código da sala privado.</p>
+ </div>
+</section>
+</main>
+<footer>Super Game 13.0 • Protótipo 3D para tablet e televisão</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const pages=['home','world','games','create','online'];
+function show(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));if(id==='world')setTimeout(resize3D,50)}
+function fullScreen(){const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>alert('O navegador não permitiu o ecrã inteiro. Usa o menu do navegador da televisão.'))}
+let scene,camera,renderer,player,worldGroup,remoteMeshes={},coins=0,coinMeshes=[],keys={},touchMove={},jumpTime=0;
+const worlds=['🌲 Bosque dos Exploradores','💎 Vale dos Cristais','🏝️ Ilha dos Tesouros','🧱 Cidade de Blocos','🐠 Mundo Submarino','🎄 Floresta de Natal'];
+function init3D(){
+ const canvas=document.getElementById('scene');if(!window.THREE){document.getElementById('status').textContent='Não foi possível carregar o motor 3D. Verifica a Internet.';return}
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x91d9ff);scene.fog=new THREE.Fog(0x91d9ff,18,55);
+ camera=new THREE.PerspectiveCamera(65,1,.1,100);renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x52704a,1.5));const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(8,15,7);sun.castShadow=true;scene.add(sun);
+ worldGroup=new THREE.Group();scene.add(worldGroup);
+ const mat=new THREE.MeshStandardMaterial({color:0x42a85b});
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshStandardMaterial({color:0x4aaf69}));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;worldGroup.add(ground);
+ player=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(.8,1.1,.55),new THREE.MeshStandardMaterial({color:0x2878ff,roughness:.5}));body.position.y=.75;body.castShadow=true;player.add(body);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.34,24,16),new THREE.MeshStandardMaterial({color:0xffd0a1}));head.position.y=1.55;head.castShadow=true;player.add(head);
+ const hat=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.13,24),new THREE.MeshStandardMaterial({color:0xffbd35}));hat.position.y=1.87;player.add(hat);player.position.set(0,0,0);scene.add(player);
+ for(let i=0;i<38;i++){const tree=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1,8),new THREE.MeshStandardMaterial({color:0x80502e}));trunk.position.y=.5;tree.add(trunk);const top=new THREE.Mesh(new THREE.ConeGeometry(.8,2,9),new THREE.MeshStandardMaterial({color:i%2?0x16844d:0x269d55}));top.position.y=1.9;tree.add(top);tree.position.set((Math.random()-.5)*36,0,(Math.random()-.5)*36);if(Math.hypot(tree.position.x,tree.position.z)>4)worldGroup.add(tree)}
+ for(let i=0;i<14;i++){const c=new THREE.Mesh(new THREE.IcosahedronGeometry(.35,1),new THREE.MeshStandardMaterial({color:0xffd52e,metalness:.45,roughness:.25,emissive:0x664400}));c.position.set((Math.random()-.5)*25,.65,(Math.random()-.5)*25);c.userData.spin=true;coinMeshes.push(c);worldGroup.add(c)}
+ resize3D();animate();
+}
+function resize3D(){if(!renderer||!camera)return;const w=document.getElementById('sceneWrap').clientWidth,h=document.getElementById('sceneWrap').clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+function animate(){requestAnimationFrame(animate);if(!renderer)return;const speed=.13;let dx=0,dz=0;if(keys.ArrowUp||keys.KeyW||touchMove.forward)dz-=1;if(keys.ArrowDown||keys.KeyS||touchMove.back)dz+=1;if(keys.ArrowLeft||keys.KeyA||touchMove.left)dx-=1;if(keys.ArrowRight||keys.KeyD||touchMove.right)dx+=1;const len=Math.hypot(dx,dz)||1;player.position.x+=dx/len*speed;player.position.z+=dz/len*speed;if(dx||dz)player.rotation.y=Math.atan2(dx,dz);if((keys.Space||touchMove.jump)&&jumpTime<=0)jumpTime=22;if(jumpTime>0){player.position.y=Math.sin((22-jumpTime)/22*Math.PI)*1.3;jumpTime--}else player.position.y=0;
+ coinMeshes.forEach(c=>{c.rotation.y+=.025;if(c.visible&&player.position.distanceTo(c.position)<1){c.visible=false;coins++;document.getElementById('coins').textContent='🪙 '+coins+' cristais';broadcastPosition()}});camera.position.lerp(new THREE.Vector3(player.position.x,player.position.y+5,player.position.z+8),.08);camera.lookAt(player.position.x,player.position.y+0.8,player.position.z);renderer.render(scene,camera);updateRemoteMeshes();broadcastPosition()}
+window.addEventListener('resize',resize3D);window.addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});window.addEventListener('keyup',e=>keys[e.code]=false);
+document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();touchMove[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>touchMove[k]=false))});
+function changeWorld(i){document.getElementById('worldName').textContent=worlds[i];if(worldGroup){const colors=[0x91d9ff,0xb7a6ff,0xffd18c,0xa9d9ff,0x398bb0,0x9acfff];scene.background=new THREE.Color(colors[i]);scene.fog.color=new THREE.Color(colors[i]);}}
+/* Online multiplayer: private room code, host relays player positions. */
+let peer=null,connections={},isHost=false,room='',myName='Explorador',lastSend=0,remoteData={};
+function setStatus(s){document.getElementById('status').textContent=s}
+function roomId(code){return 'sg-'+code.toLowerCase()}
+function hostRoom(){if(!window.Peer){setStatus('A biblioteca online não carregou. Verifica a Internet e atualiza a página.');return}leaveRoom();isHost=true;room=Math.random().toString(36).slice(2,8).toUpperCase();myName=(document.getElementById('nickname').value.trim()||'Explorador').slice(0,16);document.getElementById('roomCode').value=room;peer=new Peer(roomId(room));setStatus('A criar a sala...');peer.on('open',()=>setStatus('Sala criada! Código: '+room+'. Partilha-o com os teus amigos.'));peer.on('connection',conn=>{connections[conn.peer]=conn;conn.on('data',data=>{if(data.type==='hello'){remoteData[conn.peer]={name:String(data.name||'Jogador').slice(0,16),x:0,z:0};sendTo(conn,{type:'welcome',name:myName});updateCount()}else if(data.type==='pos'){remoteData[conn.peer]={...remoteData[conn.peer],x:data.x,z:data.z};Object.values(connections).forEach(c=>{if(c!==conn&&c.open)sendTo(c,{type:'remote',id:conn.peer,name:remoteData[conn.peer]?.name,x:data.x,z:data.z})})}});conn.on('close',()=>{delete connections[conn.peer];delete remoteData[conn.peer];updateCount()})});peer.on('error',e=>setStatus('Erro na sala: '+e.type+'. Tenta criar outra sala.'))}
+function joinRoom(){if(!window.Peer){setStatus('A biblioteca online não carregou. Verifica a Internet.');return}const code=document.getElementById('roomCode').value.trim().toUpperCase();if(code.length<4){setStatus('Escreve o código da sala.');return}leaveRoom();isHost=false;room=code;myName=(document.getElementById('nickname').value.trim()||'Explorador').slice(0,16);peer=new Peer();setStatus('A ligar à sala '+room+'...');peer.on('open',()=>{const conn=peer.connect(roomId(room),{reliable:true});connections.host=conn;conn.on('open',()=>{sendTo(conn,{type:'hello',name:myName});setStatus('Ligado à sala '+room+'! Entra no Mundo 3D.');updateCount()});conn.on('data',data=>{if(data.type==='welcome'){}if(data.type==='pos')remoteData.host={name:'Anfitrião',x:data.x,z:data.z};if(data.type==='remote')remoteData[data.id]={name:data.name,x:data.x,z:data.z}});conn.on('error',()=>setStatus('Não foi possível entrar. Confirma o código e tenta novamente.'))});peer.on('error',e=>setStatus('Erro de ligação: '+e.type+'. Confirma o código e a Internet.'))}
+function sendTo(c,d){try{if(c&&c.open)c.send(d)}catch(e){}}
+function broadcastPosition(){if(!peer||!player)return;const d={type:'pos',x:player.position.x,z:player.position.z};if(isHost){const relay={type:'remote',id:'host',name:myName,x:d.x,z:d.z};Object.values(connections).forEach(c=>sendTo(c,relay))}else sendTo(connections.host,d)}
+function updateCount(){const n=1+(isHost?Object.keys(connections).length:0);document.getElementById('playerCount').textContent=n+' jogador'+(n===1?'':'es')}
+function updateRemoteMeshes(){if(!scene)return;for(const [id,d] of Object.entries(remoteData)){if(!remoteMeshes[id]){const m=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:0xff8a45});const torso=new THREE.Mesh(new THREE.CylinderGeometry(.28,.34,.8,10),mat);torso.position.y=.35;m.add(torso);const head=new THREE.Mesh(new THREE.SphereGeometry(.25,12,10),new THREE.MeshStandardMaterial({color:0xffd0a1}));head.position.y=.95;m.add(head);scene.add(m);remoteMeshes[id]=m}remoteMeshes[id].position.set(d.x||0,.65,d.z||0)}}
+function leaveRoom(){if(peer){try{peer.destroy()}catch(e){}}peer=null;connections={};remoteData={};Object.values(remoteMeshes).forEach(m=>scene&&scene.remove(m));remoteMeshes={};isHost=false;room='';updateCount();setStatus('Saíste da sala.')}
+function copyRoom(){if(!room){setStatus('Cria ou entra numa sala primeiro.');return}const t='Vamos jogar Super Game! Abre o site e entra na sala com o código: '+room;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>setStatus('Convite copiado!')).catch(()=>setStatus(t));else setStatus(t)}
+/* Mini-games */
+function mathGame(){const a=2+Math.floor(Math.random()*9),b=2+Math.floor(Math.random()*9),ans=prompt('Quanto é '+a+' × '+b+'?');if(ans!==null)alert(Number(ans)===a*b?'Muito bem! Acertaste!':'A resposta era '+(a*b)+'. Tenta outra vez!')}
+function memoryGame(){const symbols=['🍎','🚀','🐸','⭐'];const arr=[...symbols,...symbols].sort(()=>Math.random()-.5);let first=null,lock=false,done=0;const w=window.open('','_blank','width=360,height=420');if(!w){alert('O navegador bloqueou a janela.');return}w.document.write('<title>Memória</title><body style="font:30px system-ui;background:#172342;color:white;text-align:center"><h2>Jogo da Memória</h2><div id="g" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div><p>Encontra os pares!</p></body>');const g=w.document.getElementById('g');arr.forEach((s,i)=>{const b=w.document.createElement('button');b.textContent='❔';b.style='height:65px;font-size:25px;border:0;border-radius:10px';b.onclick=()=>{if(lock||b.dataset.done)return;b.textContent=s;if(!first)first={b,s};else{if(first.s===s){first.b.dataset.done='1';b.dataset.done='1';done+=2;if(done===8)w.alert('Ganhaste!')}else{lock=true;const f=first;setTimeout(()=>{f.b.textContent='❔';b.textContent='❔';lock=false},650)}first=null}};g.appendChild(b)})}
+/* Local creation cards */
+function getSaved(){try{return JSON.parse(localStorage.getItem('sg13games')||'[]')}catch(e){return []}}
+function renderGames(){const box=document.getElementById('myGames');box.innerHTML='';getSaved().forEach(g=>{const d=document.createElement('div');d.className='tile';const h=document.createElement('h3');h.textContent='✨ '+g.title;const p=document.createElement('p');p.textContent=g.desc; p.className='muted';d.append(h,p);box.append(d)})}
+function addGame(){const title=document.getElementById('newTitle').value.trim(),desc=document.getElementById('newDesc').value.trim();if(!title){alert('Escreve o nome do jogo.');return}const a=getSaved();a.push({title,desc:desc||'Nova aventura!'});localStorage.setItem('sg13games',JSON.stringify(a));document.getElementById('newTitle').value='';document.getElementById('newDesc').value='';renderGames()}
+const pc=document.getElementById('paint'),ctx=pc.getContext('2d');let drawing=false;ctx.lineWidth=7;ctx.lineCap='round';function paintPos(e){const r=pc.getBoundingClientRect();return{x:(e.clientX-r.left)*pc.width/r.width,y:(e.clientY-r.top)*pc.height/r.height}}pc.addEventListener('pointerdown',e=>{drawing=true;const p=paintPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);pc.setPointerCapture(e.pointerId)});pc.addEventListener('pointermove',e=>{if(!drawing)return;const p=paintPos(e);ctx.strokeStyle=document.getElementById('paintColor').value;ctx.lineTo(p.x,p.y);ctx.stroke()});pc.addEventListener('pointerup',()=>drawing=false);pc.addEventListener('pointercancel',()=>drawing=false);function clearPaint(){ctx.clearRect(0,0,pc.width,pc.height)}function savePaint(){const a=document.createElement('a');a.download='super-game-desenho.png';a.href=pc.toDataURL();a.click()}
+init3D();renderGames();
+</script>
+</body>
+</html>

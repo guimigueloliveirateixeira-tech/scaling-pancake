@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Game — Mundo 1000</title>
+<style>
+:root{--bg:#10172b;--panel:#1b2745;--accent:#65e6c2;--text:#f4f7ff;--muted:#b9c5df}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#10172b,#263b66);color:var(--text);font-family:system-ui,Arial,sans-serif}
+header{padding:18px;text-align:center;background:#0b1224cc;position:sticky;top:0;z-index:5}
+h1{margin:0;font-size:clamp(25px,5vw,42px)}header p{margin:6px;color:var(--muted)}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:#102039;font-weight:800;cursor:pointer}
+button.secondary{background:#34476d;color:white}button:active{transform:scale(.97)}
+main{max-width:1100px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.panel{background:#1b2745eF;border:1px solid #53658b;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px #0003}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.muted{color:var(--muted)}.tag{display:inline-block;background:#31466c;padding:5px 9px;border-radius:20px;margin:3px}
+#world{height:360px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#78c9f4 0 58%,#5eae68 58% 100%);perspective:700px}
+.sun{position:absolute;right:9%;top:8%;width:55px;height:55px;border-radius:50%;background:#ffe88a;box-shadow:0 0 35px #ffe88a}
+.ground{position:absolute;bottom:0;height:42%;width:140%;left:-20%;background:repeating-linear-gradient(90deg,#459653 0 80px,#3c8849 80px 160px);transform:rotateX(35deg);transform-origin:bottom}
+.bot{position:absolute;bottom:27%;width:58px;height:82px;transform-style:preserve-3d;animation:bob 2s ease-in-out infinite}
+.bot .head{height:38px;width:42px;margin:auto;background:#ffca66;border-radius:13px;border:3px solid #27334e;position:relative;box-shadow:7px 4px 0 #c88d3c}
+.bot .body{height:40px;width:48px;margin:0 auto;background:var(--botcolor,#67d9c0);border:3px solid #27334e;border-radius:12px;box-shadow:7px 5px 0 #26334e}
+.eye{position:absolute;top:13px;width:6px;height:8px;border-radius:50%;background:#17243a}.eye.one{left:10px}.eye.two{right:10px}
+.botname{font-size:12px;text-align:center;color:#14243b;font-weight:900;text-shadow:0 1px white}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+#player{left:43%;--botcolor:#65e6c2}#bot1{left:15%;--botcolor:#ff8c9a;animation-delay:.3s}#bot2{left:72%;--botcolor:#a68cff;animation-delay:.7s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-weight:700;color:#ffe88a}
+#buildGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:440px}
+.cell{aspect-ratio:1;background:#33476c;border:1px solid #7084aa;border-radius:5px;cursor:pointer}
+.cell.filled{background:linear-gradient(135deg,#ffcf70,#d98237);box-shadow:inset -5px -5px #9d5428}
+canvas{width:100%;max-width:600px;height:260px;background:white;border-radius:12px;touch-action:none}
+input{padding:10px;border-radius:9px;border:1px solid #8092b4;max-width:100%}
+footer{text-align:center;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌟 SUPER GAME — MUNDO 1000</h1>
+<p>Explora, brinca, cria e inventa mundos!</p>
+<nav>
+<button onclick="showPage('inicio')">🏠 Início</button>
+<button onclick="showPage('aventura')">🌍 Aventura 3D</button>
+<button onclick="showPage('oficina')">🧱 Oficina</button>
+<button onclick="showPage('pintura')">🎨 Pintura</button>
+<button onclick="showPage('bots')">🤖 Bots</button>
+</nav>
+</header>
+<main>
+<section id="inicio" class="page active">
+<div class="panel">
+<h2>Bem-vindo ao teu mundo!</h2>
+<p>Este é um protótipo inicial num único ficheiro HTML. Podes experimentar as áreas e depois melhorar o jogo.</p>
+<div class="grid">
+<div class="panel"><h3>🌍 Aventura</h3><p>Explora um pequeno mundo com o teu personagem e os bots.</p><button onclick="showPage('aventura')">Jogar</button></div>
+<div class="panel"><h3>🧱 Oficina</h3><p>Constrói com blocos e cria estruturas.</p><button onclick="showPage('oficina')">Construir</button></div>
+<div class="panel"><h3>🎨 Pintura</h3><p>Desenha e pinta no teu estúdio.</p><button onclick="showPage('pintura')">Pintar</button></div>
+<div class="panel"><h3>🤖 Amigos robôs</h3><p>Vê os bots e escolhe os seus nomes.</p><button onclick="showPage('bots')">Ver bots</button></div>
+</div></div>
+<div class="panel"><h3>O que já está incluído</h3><span class="tag">Bots animados</span><span class="tag">Mundo com aspeto 3D</span><span class="tag">Oficina de blocos</span><span class="tag">Estúdio de pintura</span><span class="tag">Controlos tácteis</span><p class="muted">Nota: os bots são personagens locais de demonstração. Ainda não são jogadores reais pela Internet.</p></div>
+</section>
+<section id="aventura" class="page">
+<div class="panel"><h2>🌍 Aventura 3D</h2><p>Usa os controlos para passear pelo cenário. O cenário é uma demonstração visual 3D simples.</p>
+<div id="world"><div class="sun"></div><div class="ground"></div>
+<div class="bot" id="bot1"><div class="head"><i class="eye one"></i><i class="eye two"></i></div><div class="body"></div><div class="botname">Lumi</div></div>
+<div class="bot" id="player"><div class="head"><i class="eye one"></i><i class="eye two"></i></div><div class="body"></div><div class="botname">Tu</div></div>
+<div class="bot" id="bot2"><div class="head"><i class="eye one"></i><i class="eye two"></i></div><div class="body"></div><div class="botname">Pixel</div></div>
+</div>
+<div class="controls"><button class="secondary" onclick="move(-5)">⬅️</button><button class="secondary" onclick="move(5)">➡️</button><button onclick="jump()">⬆️ Saltar</button><button onclick="collect()">⭐ Apanhar estrela</button></div>
+<p class="status" id="score">Estrelas: 0</p><p class="muted" id="message">Olá! Vamos explorar!</p>
+</div>
+</section>
+<section id="oficina" class="page">
+<div class="panel"><h2>🧱 Oficina de construção</h2><p>Escolhe uma peça e toca nos quadrados para construir. Toca novamente para retirar.</p>
+<div class="controls"><button onclick="chooseBlock('normal')">🟧 Bloco</button><button onclick="chooseBlock('special')">🟦 Bloco especial</button><button class="secondary" onclick="clearBuild()">Limpar</button></div>
+<p class="muted" id="blockChoice">Peça escolhida: bloco</p><div id="buildGrid"></div></div>
+</section>
+<section id="pintura" class="page">
+<div class="panel"><h2>🎨 Estúdio de pintura</h2><p>Desenha com o dedo ou com o rato.</p>
+<div class="controls"><label>Cor <input id="paintColor" type="color" value="#2468e8"></label><label>Tamanho <input id="paintSize" type="range" min="2" max="30" value="7"></label><button class="secondary" onclick="clearCanvas()">Apagar desenho</button></div>
+<canvas id="paint" width="900" height="390"></canvas></div>
+</section>
+<section id="bots" class="page">
+<div class="panel"><h2>🤖 Os teus bots</h2><p>Estes amigos robôs passeiam e animam o mundo. Podes mudar os nomes.</p>
+<div class="grid"><div class="panel"><h3>🤖 Bot 1</h3><input id="name1" value="Lumi"><button onclick="renameBot(1)">Guardar nome</button></div>
+<div class="panel"><h3>🤖 Bot 2</h3><input id="name2" value="Pixel"><button onclick="renameBot(2)">Guardar nome</button></div>
+<div class="panel"><h3>🤖 Bot 3</h3><input id="name3" value="Nuvem"><button onclick="renameBot(3)">Guardar nome</button></div></div>
+<p class="muted">Os bots deste protótipo não usam contas, não conversam com pessoas reais e não se ligam a outros jogadores online.</p></div>
+</section>
+</main>
+<footer>Super Game — versão de demonstração. Guarda uma cópia antes de fazer alterações.</footer>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+let x=43,stars=0;function move(n){x=Math.max(2,Math.min(90,x+n));document.getElementById('player').style.left=x+'%'}
+function jump(){let p=document.getElementById('player');p.animate([{transform:'translateY(0)'},{transform:'translateY(-85px)'},{transform:'translateY(0)'}],{duration:550})}
+function collect(){stars++;document.getElementById('score').textContent='Estrelas: '+stars;document.getElementById('message').textContent='Boa! Encontraste uma estrela!'}
+let block='normal';function chooseBlock(b){block=b;document.getElementById('blockChoice').textContent='Peça escolhida: '+(b==='normal'?'bloco':'bloco especial')}
+const grid=document.getElementById('buildGrid');for(let i=0;i<64;i++){let c=document.createElement('button');c.className='cell';c.setAttribute('aria-label','quadrado de construção');c.onclick=()=>{c.classList.toggle('filled');c.style.background=c.classList.contains('filled')?(block==='normal'?'linear-gradient(135deg,#ffcf70,#d98237)':'linear-gradient(135deg,#7be4ff,#347bc9)'):''};grid.appendChild(c)}
+function clearBuild(){grid.querySelectorAll('.cell').forEach(c=>{c.classList.remove('filled');c.style.background=''})}
+const canvas=document.getElementById('paint'),ctx=canvas.getContext('2d');let drawing=false;
+function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.strokeStyle=document.getElementById('paintColor').value;ctx.lineWidth=document.getElementById('paintSize').value;ctx.lineCap='round';ctx.lineTo(p.x,p.y);ctx.stroke()});
+canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+function clearCanvas(){ctx.clearRect(0,0,canvas.width,canvas.height)}
+function renameBot(n){let v=document.getElementById('name'+n).value.trim();if(!v)return;let el=document.getElementById(n===1?'bot1':n===2?'bot2':'bot1');let label=el.querySelector('.botname');label.textContent=v}
+</script>
+</body>
+</html>
